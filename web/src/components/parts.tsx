@@ -103,7 +103,10 @@ export function Out() {
   return (
     <>
       <ArrowUpRightIcon weight="bold" size="0.85em" className="ml-0.5 inline-block align-[-0.04em]" aria-hidden="true" />
-      <span className="sr-only"> (opens in a new tab)</span>
+      {/* Its own positioned box: with none above it, Safari placed the label below the footer and lengthened the page. */}
+      <span className="relative">
+        <span className="sr-only"> (opens in a new tab)</span>
+      </span>
     </>
   );
 }
